@@ -38,7 +38,7 @@ pip install flask requests scikit-learn numpy matplotlib
 ### 1. Start the Web Application (Main Dashboard)
 
 ```bash
-cd c:\Users\vindh\Downloads\sdp
+Navigate to the project folder
 python app.py
 ```
 
@@ -47,7 +47,7 @@ Opens the dashboard at **http://localhost:5000**. The coordinator will begin mon
 ### 2. Train / Retrain the ML Model (Standalone)
 
 ```bash
-cd c:\Users\vindh\Downloads\sdp
+Navigate to the project folder
 python ml_model.py
 ```
 
@@ -56,7 +56,7 @@ Trains the Gradient Boosting Regressor on 5000 synthetic samples, prints MSE, RÂ
 ### 3. Generate Report Graphs
 
 ```bash
-cd c:\Users\vindh\Downloads\sdp
+Navigate to the project folder
 python generate_graphs.py
 ```
 
