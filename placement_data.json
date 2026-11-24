@@ -1,0 +1,298 @@
+{
+  "placements": [
+    {
+      "timestamp": 1790576218.1911502,
+      "file_size_mb": 44.868327140808105,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm2",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm3",
+          "score": 0.5087511844556057
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 536.177396774292,
+        "cpu": 0.0,
+        "storage_used": 71.36229433633918,
+        "free_storage_gb": 9.058040618896484
+      }
+    },
+    {
+      "timestamp": 1790576341.916189,
+      "file_size_mb": 44.868327140808105,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.45366841865860663
+        },
+        {
+          "node": "vm2",
+          "score": 0.4192542934878544
+        },
+        {
+          "node": "vm3",
+          "score": 0.481696395326899
+        }
+      ],
+      "chosen": "vm2",
+      "chosen_metrics": {
+        "latency": 529.5898914337158,
+        "cpu": 4.0,
+        "storage_used": 70.68421729156779,
+        "free_storage_gb": 9.319644927978516
+      }
+    },
+    {
+      "timestamp": 1790576351.2468462,
+      "file_size_mb": 19.855785369873047,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm2",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm3",
+          "score": 0.481696395326899
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 538.9714241027832,
+        "cpu": 0.0,
+        "storage_used": 71.47596305964247,
+        "free_storage_gb": 9.01418685913086
+      }
+    },
+    {
+      "timestamp": 1790576362.8785787,
+      "file_size_mb": 222.12017822265625,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.3944514184968609
+        },
+        {
+          "node": "vm2",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm3",
+          "score": 0.481696395326899
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 519.9184417724609,
+        "cpu": 0.0,
+        "storage_used": 71.52624189210567,
+        "free_storage_gb": 8.994789123535156
+      }
+    },
+    {
+      "timestamp": 1790576403.1602776,
+      "file_size_mb": 1.330322265625,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.4261755420139994
+        },
+        {
+          "node": "vm2",
+          "score": 0.4730522059980759
+        },
+        {
+          "node": "vm3",
+          "score": 0.481696395326899
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 529.534101486206,
+        "cpu": 4.0,
+        "storage_used": 72.08854413858566,
+        "free_storage_gb": 8.777851104736328
+      }
+    },
+    {
+      "timestamp": 1790576415.9463503,
+      "file_size_mb": 0.0030155181884765625,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.4589528991071734
+        },
+        {
+          "node": "vm2",
+          "score": 0.45366841865860663
+        },
+        {
+          "node": "vm3",
+          "score": 0.481696395326899
+        }
+      ],
+      "chosen": "vm2",
+      "chosen_metrics": {
+        "latency": 538.989782333374,
+        "cpu": 3.0,
+        "storage_used": 70.79783657649105,
+        "free_storage_gb": 9.275810241699219
+      }
+    },
+    {
+      "timestamp": 1790576424.6541069,
+      "file_size_mb": 0.25735950469970703,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.46058966718475153
+        },
+        {
+          "node": "vm2",
+          "score": 0.41835350668906635
+        },
+        {
+          "node": "vm3",
+          "score": 0.47925035910279695
+        }
+      ],
+      "chosen": "vm2",
+      "chosen_metrics": {
+        "latency": 518.4359550476074,
+        "cpu": 2.0,
+        "storage_used": 70.79794534092707,
+        "free_storage_gb": 9.275768280029297
+      }
+    },
+    {
+      "timestamp": 1790576429.5219834,
+      "file_size_mb": 0.006244659423828125,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.4236379871376332
+        },
+        {
+          "node": "vm2",
+          "score": 0.512410644079
+        },
+        {
+          "node": "vm3",
+          "score": 0.5039617154415265
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 530.6689739227295,
+        "cpu": 1.0,
+        "storage_used": 72.09257831039393,
+        "free_storage_gb": 8.776294708251953
+      }
+    },
+    {
+      "timestamp": 1790576443.728353,
+      "file_size_mb": 0.009837150573730469,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.4589528991071734
+        },
+        {
+          "node": "vm2",
+          "score": 0.42976633046640117
+        },
+        {
+          "node": "vm3",
+          "score": 0.44638148335735883
+        }
+      ],
+      "chosen": "vm2",
+      "chosen_metrics": {
+        "latency": 539.3631458282471,
+        "cpu": 0.0,
+        "storage_used": 70.79866714127512,
+        "free_storage_gb": 9.275489807128906
+      }
+    },
+    {
+      "timestamp": 1790576449.2252371,
+      "file_size_mb": 0.03558063507080078,
+      "candidates": [
+        {
+          "node": "vm1",
+          "score": 0.40137266702300584
+        },
+        {
+          "node": "vm2",
+          "score": 0.4520316505810285
+        },
+        {
+          "node": "vm3",
+          "score": 0.44638148335735883
+        }
+      ],
+      "chosen": "vm1",
+      "chosen_metrics": {
+        "latency": 532.8731536865234,
+        "cpu": 0.0,
+        "storage_used": 72.09261786109793,
+        "free_storage_gb": 8.77627944946289
+      }
+    }
+  ],
+  "training_metrics": {
+    "mse": 0.018330152299709437,
+    "r2": 0.9434207659204457,
+    "n_samples": 4000,
+    "feature_importances": {
+      "latency": 0.04459896696018244,
+      "cpu": 0.024049965995434783,
+      "storage_used": 0.021342012003997355,
+      "free_storage": 0.6393294718808897,
+      "file_size": 0.2706795831594957
+    }
+  },
+  "nodes": {
+    "vm1": {
+      "url": "http://192.168.92.21:5001",
+      "alive": true,
+      "latency": 533.9038372039795,
+      "load": 0.0,
+      "storage_free": 9423409152,
+      "total_storage": 41425305600,
+      "storage_used_percent": 72.09273651320993,
+      "ip": "192.168.92.21"
+    },
+    "vm2": {
+      "url": "http://192.168.92.22:5002",
+      "alive": true,
+      "latency": 539.2446517944336,
+      "load": 0.0,
+      "storage_free": 9959366656,
+      "total_storage": 41425305600,
+      "storage_used_percent": 70.79894399620314,
+      "ip": "192.168.92.22"
+    },
+    "vm3": {
+      "url": "http://192.168.92.23:5003",
+      "alive": true,
+      "latency": 538.8195514678955,
+      "load": 0.0,
+      "storage_free": 3966763008,
+      "total_storage": 41425305600,
+      "storage_used_percent": 85.26498971681697,
+      "ip": "192.168.92.23"
+    }
+  }
+}

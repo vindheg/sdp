@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Distributed Storage — Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+    :root {
+        --navy: #1e293b;
+        --navy-light: #334155;
+        --indigo: #4f46e5;
+        --indigo-dark: #4338ca;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #64748b;
+        --text-faint: #94a3b8;
+        --green: #16a34a;
+        --green-bg: #f0fdf4;
+        --amber: #d97706;
+        --amber-bg: #fffbeb;
+        --red: #dc2626;
+        --red-bg: #fef2f2;
+        --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Inter', -apple-system, Segoe UI, Arial, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 32px 28px 60px; }
+
+    /* ---------- Header ---------- */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy);
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+    }
+    .page-header p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13.5px;
+    }
+    .header-tags { display: flex; gap: 8px; }
+    .tag {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--indigo);
+        background: #eef2ff;
+        padding: 5px 10px;
+        border-radius: 6px;
+        letter-spacing: 0.01em;
+    }
+
+    /* ---------- Stat row ---------- */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+    .stat-box {
+        background: var(--card);
+        padding: 18px 20px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+    }
+    .stat-value {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--navy);
+        display: block;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-top: 6px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        margin-bottom: 20px;
+    }
+    .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--navy);
+        margin: 0 0 4px;
+    }
+    .card-subtitle {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: 0 0 18px;
+    }
+
+    /* ---------- Upload ---------- */
+    .upload-form {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .upload-form input[type="file"] {
+        flex: 1;
+        min-width: 220px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        font-size: 13.5px;
+        font-family: inherit;
+    }
+    .btn {
+        background: var(--indigo);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13.5px;
+        font-family: inherit;
+        transition: background 0.15s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .btn:hover { background: var(--indigo-dark); }
+    .btn-outline {
+        background: transparent;
+        color: var(--navy);
+        border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-danger { background: var(--red); }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 6px 14px; font-size: 12.5px; }
+
+    /* ---------- Node grid ---------- */
+    .node-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+    }
+    .node-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        background: var(--bg);
+    }
+    .node-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .node-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .status-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .status-dot.green { background: var(--green); }
+    .status-dot.red { background: var(--red); }
+    .status-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 6px;
+    }
+    .status-pill.alive { color: var(--green); background: var(--green-bg); }
+    .status-pill.dead { color: var(--red); background: var(--red-bg); }
+
+    .metric {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        font-size: 12.5px;
+        border-bottom: 1px solid var(--border);
+    }
+    .metric:last-child { border-bottom: none; }
+    .metric-label { color: var(--text-muted); }
+    .metric-value { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .risk-pill {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
+    }
+    .risk-low    { color: var(--green); background: var(--green-bg); }
+    .risk-medium { color: var(--amber); background: var(--amber-bg); }
+    .risk-high   { color: var(--red);   background: var(--red-bg); }
+
+    /* ---------- Charts ---------- */
+    .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 16px;
+    }
+    .chart-box {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+        height: 300px;
+        position: relative;
+    }
+
+    /* ---------- Model insight ---------- */
+    .model-metrics { display: flex; gap: 14px; flex-wrap: wrap; }
+    .model-metric {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 22px;
+        text-align: left;
+        min-width: 140px;
+    }
+    .model-metric .value {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy);
+        display: block;
+        font-variant-numeric: tabular-nums;
+    }
+    .model-metric .label {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin-top: 4px;
+    }
+
+    /* ---------- Table (placements) ---------- */
+    .table-header, .placement-row {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 0.8fr 0.8fr 0.9fr;
+        gap: 8px;
+        padding: 10px 14px;
+        font-size: 12.5px;
+        align-items: center;
+    }
+    .table-header {
+        background: var(--bg);
+        border-radius: 8px 8px 0 0;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 10.5px;
+        letter-spacing: 0.03em;
+    }
+    .placement-row {
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+    }
+    .placement-row:last-child { border-bottom: none; }
+    .placement-row:hover { background: var(--bg); }
+    .empty-state {
+        text-align: center;
+        color: var(--text-faint);
+        padding: 28px 10px;
+        font-size: 13px;
+    }
+
+    /* ---------- Migration list ---------- */
+    .migration-item {
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--amber);
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 8px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .migration-item:last-child { margin-bottom: 0; }
+    .migration-route { color: var(--text); }
+    .migration-risk {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--amber);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- File list ---------- */
+    .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 13px 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+    .file-item:last-child { margin-bottom: 0; }
+    .file-name { font-weight: 600; font-size: 13.5px; color: var(--text); }
+    .file-meta { color: var(--text-muted); font-size: 12.5px; margin-left: 10px; }
+    .file-actions { display: flex; gap: 8px; }
+
+    .section-gap { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Distributed Storage — Control Panel</h1>
+            <p>Risk-aware placement · ML-driven scoring · Adaptive replication</p>
+        </div>
+        <div class="header-tags">
+            <span class="tag">ML Placement</span>
+            <span class="tag">Live Monitoring</span>
+        </div>
+    </div>
+
+    <!-- TOP STATS -->
+    <div class="stats-row">
+        <div class="stat-box">
+            <span class="stat-value" id="stat-nodes">0/3</span>
+            <span class="stat-label">Nodes Alive</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="stat-files">{{ files|length }}</span>
+            <span class="stat-label">Files Stored</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="stat-placements">0</span>
+            <span class="stat-label">ML Placements</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="stat-r2">—</span>
+            <span class="stat-label">Model R²</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="stat-avg-replicas">—</span>
+            <span class="stat-label">Avg. Replication</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="stat-migrations">0</span>
+            <span class="stat-label">Proactive Migrations</span>
+        </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="card">
+        <p class="card-title">Upload File</p>
+        <p class="card-subtitle">Placement and replica count are decided automatically at upload time.</p>
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="file" required>
+            <button type="submit" class="btn">Upload</button>
+        </form>
+    </div>
+
+    <!-- NODE STATUS -->
+    <div class="card">
+        <p class="card-title">Storage Nodes</p>
+        <p class="card-subtitle">Live health, load, and computed risk score per node.</p>
+        <div class="node-grid" id="node-grid">
+            {% for name, info in nodes.items() %}
+            <div class="node-card" id="node-{{ name }}" data-alive="{{ 'true' if info.alive else 'false' }}">
+                <div class="node-card-head">
+                    <span class="node-name">
+                        <span class="status-dot {{ 'green' if info.alive else 'red' }}"></span>
+                        {{ name }}
+                    </span>
+                    <span class="status-pill {{ 'alive' if info.alive else 'dead' }}">
+                        {{ 'Online' if info.alive else 'Offline' }}
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">IP Address</span>
+                    <span class="metric-value">{{ info.ip }}</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Latency</span>
+                    <span class="metric-value">{{ "%.2f"|format(info.latency) }} ms</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">CPU Load</span>
+                    <span class="metric-value">{{ "%.1f"|format(info.load) }}%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Memory</span>
+                    <span class="metric-value">{{ "%.1f"|format(info.memory) }}%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Free Storage</span>
+                    <span class="metric-value">{{ (info.storage_free / (1024*1024*1024))|round(2) }} GB</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Storage Used</span>
+                    <span class="metric-value">{{ "%.1f"|format(info.storage_used_percent) }}%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Risk Score</span>
+                    <span class="risk-pill {% if info.risk >= 0.7 %}risk-high{% elif info.risk >= 0.3 %}risk-medium{% else %}risk-low{% endif %}">
+                        {{ "%.2f"|format(info.risk) }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="card">
+        <p class="card-title">Live Analytics</p>
+        <p class="card-subtitle">Node metrics, placement distribution, and model behavior, updated every 5 seconds.</p>
+        <div class="chart-grid">
+            <div class="chart-box"><canvas id="chartNodeMetrics"></canvas></div>
+            <div class="chart-box"><canvas id="chartDistribution"></canvas></div>
+            <div class="chart-box"><canvas id="chartLatency"></canvas></div>
+            <div class="chart-box"><canvas id="chartImportance"></canvas></div>
+        </div>
+    </div>
+
+    <!-- MODEL INSIGHTS -->
+    <div class="card">
+        <p class="card-title">Model Insights</p>
+        <div class="model-metrics">
+            <div class="model-metric">
+                <span class="value" id="model-r2">—</span>
+                <span class="label">R² Score</span>
+            </div>
+            <div class="model-metric">
+                <span class="value" id="model-placements">0</span>
+                <span class="label">Total Placements</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT PLACEMENTS -->
+    <div class="card">
+        <p class="card-title">Recent Placement Decisions</p>
+        <p class="card-subtitle">Most recent files placed by the ML model, with the metrics that drove each decision.</p>
+        <div class="table-header">
+            <div>File</div><div>Node</div><div>Latency</div><div>CPU</div><div>Risk</div><div>Score</div>
+        </div>
+        <div id="placement-list">
+            <div class="empty-state">No placements yet — upload a file to see a decision here.</div>
+        </div>
+    </div>
+
+    <!-- PROACTIVE MIGRATIONS -->
+    <div class="card">
+        <p class="card-title">Proactive Migrations</p>
+        <p class="card-subtitle">Replicas relocated automatically once a node's risk score crossed the critical threshold — before it actually failed.</p>
+        <div id="migration-list">
+            <div class="empty-state">No migrations yet.</div>
+        </div>
+    </div>
+
+    <!-- FILES -->
+    <div class="card">
+        <p class="card-title">Stored Files</p>
+        <p class="card-subtitle">{{ files|length }} file(s) currently tracked.</p>
+        <div class="section-gap">
+        {% if files %}
+            {% for filename, meta in files.items() %}
+            <div class="file-item">
+                <span>
+                    <span class="file-name">{{ filename }}</span>
+                    <span class="file-meta">{{ meta.required_replicas }} replicas — {{ meta.nodes|join(' · ') }}</span>
+                </span>
+                <span class="file-actions">
+                    <a href="/download/{{ filename }}" class="btn btn-outline btn-sm">Download</a>
+                    <form action="/delete/{{ filename }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this file?')">Delete</button>
+                    </form>
+                </span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">No files uploaded yet.</div>
+        {% endif %}
+        </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="card">
+        <p class="card-title">Export Data</p>
+        <p class="card-subtitle">Download full placement and migration history as JSON for offline analysis.</p>
+        <a href="/api/export/placements" class="btn btn-outline" download>Download placement_data.json</a>
+    </div>
+
+</div>
+
+<script>
+    const palette = {
+        navy: '#1e293b',
+        indigo: '#4f46e5',
+        slate: '#94a3b8',
+        amber: '#d97706',
+        red: '#dc2626',
+        green: '#16a34a',
+    };
+
+    const chartDefaults = {
+        plugins: { legend: { labels: { font: { family: 'Inter', size: 11.5 }, color: '#64748b' } } },
+    };
+    Chart.defaults.font.family = 'Inter';
+    Chart.defaults.color = '#64748b';
+    Chart.defaults.borderColor = '#e2e8f0';
+
+    const chartNodeMetrics = new Chart(document.getElementById('chartNodeMetrics'), {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [
+                { label: 'Latency (ms)', data: [], backgroundColor: palette.indigo, borderRadius: 4 },
+                { label: 'CPU (%)', data: [], backgroundColor: palette.amber, borderRadius: 4 },
+                { label: 'Storage Used (%)', data: [], backgroundColor: palette.slate, borderRadius: 4 },
+                { label: 'Risk (x100)', data: [], backgroundColor: palette.red, borderRadius: 4 },
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { title: { display: true, text: 'Node Metrics', font: { size: 13, weight: '600' }, color: '#1e293b' }, legend: { position: 'bottom' } },
+            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    const chartDistribution = new Chart(document.getElementById('chartDistribution'), {
+        type: 'doughnut',
+        data: { labels: [], datasets: [{ data: [], backgroundColor: [palette.indigo, palette.green, palette.amber, palette.slate], borderWidth: 0 }] },
+        options: {
+            responsive: true, maintainAspectRatio: false, cutout: '65%',
+            plugins: { title: { display: true, text: 'Placement Distribution', font: { size: 13, weight: '600' }, color: '#1e293b' }, legend: { position: 'bottom' } }
+        }
+    });
+
+    const chartLatency = new Chart(document.getElementById('chartLatency'), {
+        type: 'line',
+        data: {
+            labels: [],
+            datasets: [
+                { label: 'Latency (ms)', data: [], borderColor: palette.indigo, backgroundColor: 'rgba(79,70,229,0.08)', tension: 0.3, fill: true, yAxisID: 'y', pointRadius: 0 },
+                { label: 'Placement Score', data: [], borderColor: palette.red, borderDash: [4, 4], tension: 0.3, fill: false, yAxisID: 'y1', pointRadius: 0 }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { title: { display: true, text: 'Placement Quality Over Time', font: { size: 13, weight: '600' }, color: '#1e293b' }, legend: { position: 'bottom' } },
+            scales: {
+                y: { position: 'left', beginAtZero: true, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Latency (ms)' } },
+                y1: { position: 'right', beginAtZero: true, max: 1, grid: { drawOnChartArea: false }, title: { display: true, text: 'Score' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    const chartImportance = new Chart(document.getElementById('chartImportance'), {
+        type: 'bar',
+        data: { labels: [], datasets: [{ label: 'Importance', data: [], backgroundColor: palette.green, borderRadius: 4 }] },
+        options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { title: { display: true, text: 'Feature Importance', font: { size: 13, weight: '600' }, color: '#1e293b' }, legend: { display: false } },
+            scales: { x: { beginAtZero: true, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } }
+        }
+    });
+
+    async function updateDashboard() {
+        try {
+            const res = await fetch('/api/chart-data');
+            const data = await res.json();
+
+            const aliveCount = data.nodes.names.filter(n =>
+                document.getElementById('node-' + n).dataset.alive === 'true'
+            ).length;
+            document.getElementById('stat-nodes').textContent = aliveCount + '/' + data.nodes.names.length;
+            document.getElementById('stat-placements').textContent = data.total_placements;
+            document.getElementById('stat-r2').textContent = data.model_r2.toFixed(3);
+            document.getElementById('stat-avg-replicas').textContent = data.avg_replication_factor.toFixed(2);
+            document.getElementById('stat-migrations').textContent = data.total_migrations;
+
+            chartNodeMetrics.data.labels = data.nodes.names;
+            chartNodeMetrics.data.datasets[0].data = data.nodes.latency;
+            chartNodeMetrics.data.datasets[1].data = data.nodes.cpu;
+            chartNodeMetrics.data.datasets[2].data = data.nodes.storage;
+            chartNodeMetrics.data.datasets[3].data = data.nodes.risk.map(r => r * 100);
+            chartNodeMetrics.update('none');
+
+            chartDistribution.data.labels = Object.keys(data.placement_distribution);
+            chartDistribution.data.datasets[0].data = Object.values(data.placement_distribution);
+            chartDistribution.update('none');
+
+            chartLatency.data.labels = data.latency_series.map((_, i) => '#' + (i + 1));
+            chartLatency.data.datasets[0].data = data.latency_series;
+            chartLatency.data.datasets[1].data = data.score_series;
+            chartLatency.update('none');
+
+            chartImportance.data.labels = Object.keys(data.feature_importances);
+            chartImportance.data.datasets[0].data = Object.values(data.feature_importances);
+            chartImportance.update('none');
+
+            document.getElementById('model-r2').textContent = data.model_r2.toFixed(3);
+            document.getElementById('model-placements').textContent = data.total_placements;
+
+            const recentRes = await fetch('/api/placements');
+            const placements = await recentRes.json();
+            const recent = placements.slice(-10).reverse();
+
+            const list = document.getElementById('placement-list');
+            if (recent.length === 0) {
+                list.innerHTML = '<div class="empty-state">No placements yet — upload a file to see a decision here.</div>';
+            } else {
+                list.innerHTML = recent.map(p => {
+                    const m = p.chosen_metrics;
+                    const score = (0.35*(m.latency/1000) + 0.25*(m.cpu/100) + 0.2*(m.storage_used/100) + 0.2*(m.risk || 0)).toFixed(4);
+                    return `
+                        <div class="placement-row">
+                            <div>${p.file_size_mb.toFixed(2)} MB</div>
+                            <div><strong>${p.chosen}</strong></div>
+                            <div>${m.latency.toFixed(2)} ms</div>
+                            <div>${m.cpu.toFixed(1)}%</div>
+                            <div>${(m.risk || 0).toFixed(2)}</div>
+                            <div>${score}</div>
+                        </div>`;
+                }).join('');
+            }
+
+            const migRes = await fetch('/api/migrations');
+            const migrations = await migRes.json();
+            const migList = document.getElementById('migration-list');
+            if (migrations.length === 0) {
+                migList.innerHTML = '<div class="empty-state">No migrations yet.</div>';
+            } else {
+                migList.innerHTML = migrations.slice(-10).reverse().map(m => `
+                    <div class="migration-item">
+                        <span class="migration-route"><strong>${m.filename}</strong> &nbsp;${m.from_node} → ${m.to_node}</span>
+                        <span class="migration-risk">risk ${m.risk_at_migration.toFixed(2)}</span>
+                    </div>`).join('');
+            }
+        } catch (err) {
+            console.error('Dashboard update error:', err);
+        }
+    }
+
+    updateDashboard();
+    setInterval(updateDashboard, 5000);
+</script>
+</body>
+</html>
