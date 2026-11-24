@@ -1,4 +1,4 @@
-# SDP — Smart Distributed Placement
+# Risk-Aware Adaptive Data Placement and Replication for Heterogeneous Distributed Storage 
 
 A distributed file storage system that uses **ML-driven placement** to decide which storage node a file should be placed on. It monitors node health in real time, computes per-node **risk scores**, adaptively adjusts the **replication factor**, and performs **proactive migrations** to move data away from risky nodes before they fail.
 
